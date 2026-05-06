@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>診察アシスト</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:#f4f8fb;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  color:#222;
+}
+
+.container{
+  max-width:520px;
+  margin:0 auto;
+  padding:20px 16px 100px;
+}
+
+.header-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.sub{
+  color:#4f8fc9;
+  font-size:13px;
+  margin-bottom:8px;
+  font-weight:700;
+}
+
+h1{
+  margin:0;
+  font-size:30px;
+  line-height:1.15;
+  white-space:nowrap;
+  letter-spacing:-1px;
+}
+
+.add-btn{
+  border:none;
+  background:#2196f3;
+  color:white;
+  border-radius:18px;
+  padding:14px 16px;
+  font-size:16px;
+  font-weight:800;
+  box-shadow:0 6px 16px rgba(33,150,243,.25);
+  white-space:nowrap;
+  min-width:96px;
+}
+
+.search{ margin-top:20px; }
+
+.search input{
+  width:100%;
+  border:none;
+  border-radius:20px;
+  padding:18px;
+  font-size:17px;
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+
+.reserve-summary{
+  margin-top:16px;
+  background:white;
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 4px 16px rgba(0,0,0,.05);
+}
+
+.reserve-title{
+  font-size:15px;
+  font-weight:800;
+  color:#333;
+  margin-bottom:10px;
+}
+
+.reserve-item{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:10px 0;
+  border-top:1px solid #eef1f4;
+  font-size:14px;
+}
+
+.reserve-item:first-of-type{ border-top:none; }
+
+.reserve-date{
+  color:#2196f3;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.reserve-family{
+  background:#eef7fd;
+  color:#2879b9;
+  border-radius:999px;
+  padding:4px 8px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.reserve-hospital{
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.reserve-empty{
+  color:#777;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.current{
+  margin-top:18px;
+  font-size:14px;
+  color:#666;
+}
+
+.current span{
+  color:#2196f3;
+  font-weight:800;
+}
+
+.family-row{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+
+#familyTabs{
+  display:flex;
+  gap:10px;
+}
+
+.family-btn,
+.family-add{
+  border:none;
+  border-radius:999px;
+  padding:12px 18px;
+  font-size:16px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.family-btn{
+  background:white;
+  color:#555;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.family-btn.active{
+  background:#2196f3;
+  color:white;
+  box-shadow:0 8px 18px rgba(33,150,243,.28);
+}
+
+.family-add{
+  background:white;
+  color:#2196f3;
+  border:2px solid #cfe7fb;
+}
+
+.card{
+  background:white;
+  border-radius:28px;
+  padding:22px;
+  margin-top:18px;
+  box-shadow:0 6px 22px rgba(0,0,0,.06);
+}
+
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.department{
+  color:#4f8fc9;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.hospital{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.2;
+}
+
+.edit-btn{
+  border:none;
+  background:#f1f3f5;
+  padding:12px 14px;
+  border-radius:14px;
+  font-weight:800;
+  color:#666;
+  white-space:nowrap;
+}
+
+.number-box{
+  margin-top:18px;
+  background:#eef7fd;
+  border-radius:22px;
+  padding:20px;
+}
+
+.label{
+  font-size:12px;
+  color:#666;
+  margin-bottom:8px;
+  font-weight:700;
+}
+
+.number-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.number{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.copy-btn{
+  border:none;
+  background:white;
+  border-radius:16px;
+  padding:14px 16px;
+  font-weight:800;
+  color:#2196f3;
+  white-space:nowrap;
+}
+
+.appointment-box{
+  margin-top:14px;
+  background:#fff8e8;
+  border:none;
+  border-radius:18px;
+  padding:16px;
+  width:100%;
+  text-align:left;
+}
+
+.appointment-box:active{
+  transform:scale(.99);
+}
+
+.appointment-main{
+  font-size:20px;
+  font-weight:800;
+  color:#8a6200;
+}
+
+.appointment-placeholder{
+  color:#9a7a25;
+  font-weight:800;
+}
+
+.memo{
+  margin-top:14px;
+  background:#f8f9fb;
+  border-radius:18px;
+  padding:16px;
+}
+
+.memo-text{
+  margin-top:6px;
+  line-height:1.6;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.call-btn,
+.reserve-btn{
+  border:none;
+  border-radius:18px;
+  padding:18px;
+  font-size:17px;
+  font-weight:800;
+}
+
+.call-btn{
+  background:#2196f3;
+  color:white;
+}
+
+.reserve-btn{
+  background:white;
+  border:2px solid #e6eaef;
+  color:#444;
+}
+
+.delete-row{
+  margin-top:18px;
+  text-align:right;
+}
+
+.delete-btn{
+  border:none;
+  background:none;
+  color:#ff5b5b;
+  font-size:15px;
+  font-weight:800;
+}
+
+.empty{
+  background:white;
+  border-radius:28px;
+  padding:50px 20px;
+  text-align:center;
+  margin-top:20px;
+  box-shadow:0 6px 22px rgba(0,0,0,.05);
+}
+
+.empty-icon{ font-size:50px; }
+
+.empty-title{
+  margin-top:14px;
+  font-size:20px;
+  font-weight:800;
+}
+
+.empty-sub{
+  margin-top:8px;
+  color:#777;
+  line-height:1.6;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal-content{
+  width:100%;
+  max-width:520px;
+  background:white;
+  border-radius:28px 28px 0 0;
+  padding:22px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.close-btn{
+  border:none;
+  background:none;
+  font-size:30px;
+  color:#999;
+}
+
+.modal-title{
+  font-size:24px;
+  font-weight:800;
+}
+
+.form{ margin-top:18px; }
+
+.form input,
+.form textarea,
+.form select{
+  width:100%;
+  margin-top:12px;
+  border:none;
+  border-radius:18px;
+  padding:16px;
+  background:#f5f7fa;
+  font-size:16px;
+}
+
+.form textarea{
+  min-height:100px;
+  resize:none;
+}
+
+.form-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.save-btn{
+  border:none;
+  background:#2196f3;
+  color:white;
+  border-radius:18px;
+  padding:18px;
+  font-size:16px;
+  font-weight:800;
+}
+
+.cancel-btn{
+  border:none;
+  background:#edf1f5;
+  color:#555;
+  border-radius:18px;
+  padding:18px;
+  font-size:16px;
+  font-weight:800;
+}
+
+.small-note{
+  font-size:13px;
+  color:#777;
+  margin-top:8px;
+  line-height:1.5;
+}
+
+button{ cursor:pointer; }
+
+@media(max-width:380px){
+  h1{ font-size:27px; }
+  .add-btn{
+    min-width:86px;
+    padding:13px 13px;
+    font-size:15px;
+  }
+  .hospital{ font-size:25px; }
+  .number{ font-size:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header-top">
+    <div>
+      <div class="sub">病院予約をもっとスムーズに</div>
+      <h1>🏥 診察アシスト</h1>
+    </div>
+
+    <button class="add-btn" onclick="openForm()">
+      ＋ 病院
+    </button>
+  </div>
+
+  <div class="search">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="病院名で検索"
+      oninput="renderCards()"
+    />
+  </div>
+
+  <div class="reserve-summary">
+    <div class="reserve-title">📅 家族の予約状況</div>
+    <div id="appointmentList"></div>
+  </div>
+
+  <div class="current">
+    表示中：
+    <span id="currentFamilyLabel">自分</span>
+  </div>
+
+  <div class="family-row">
+    <div id="familyTabs"></div>
+
+    <button class="family-add" onclick="addFamily()">
+      ＋ 家族
+    </button>
+  </div>
+
+  <div id="cardList"></div>
+
+</div>
+
+<!-- 病院追加・編集モーダル -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <div class="modal-top">
+      <div class="modal-title" id="modalTitle">
+        病院を追加
+      </div>
+
+      <button class="close-btn" onclick="closeForm()">
+        ×
+      </button>
+    </div>
+
+    <div class="form">
+      <select id="family"></select>
+
+      <input id="hospital" placeholder="病院名" />
+      <input id="department" placeholder="診療科" />
+      <input id="number" placeholder="診察券番号" />
+      <input id="phone" placeholder="電話番号" />
+      <input id="url" placeholder="予約サイトURL" />
+
+      <textarea id="memo" placeholder="メモ"></textarea>
+
+      <div class="small-note">
+        ※予約日はカード上の「次回予約」をタップして入力できます。
+      </div>
+
+      <div class="form-actions">
+        <button class="save-btn" onclick="saveHospital()">
+          保存
+        </button>
+
+        <button class="cancel-btn" onclick="closeForm()">
+          キャンセル
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "clinicAssistData_v5";
+const FAMILY_KEY = "clinicAssistFamily_v5";
+
+let families = JSON.parse(localStorage.getItem(FAMILY_KEY)) || ["自分"];
+let currentFamily = families[0] || "自分";
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+let editingId = null;
+
+function saveAll(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(FAMILY_KEY, JSON.stringify(families));
+}
+
+function formatDate(dateString){
+  if(!dateString) return "";
+  const d = new Date(dateString + "T00:00:00");
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+
+function renderAppointments(){
+  const list = document.getElementById("appointmentList");
+
+  const appointments = data
+    .filter(item => item.appointmentDate)
+    .sort((a,b) => {
+      const ad = (a.appointmentDate || "") + (a.appointmentTime || "");
+      const bd = (b.appointmentDate || "") + (b.appointmentTime || "");
+      return ad.localeCompare(bd);
+    });
+
+  if(appointments.length === 0){
+    list.innerHTML = `
+      <div class="reserve-empty">
+        予約日はまだ登録されていません
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  appointments.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "reserve-item";
+
+    div.innerHTML = `
+      <div class="reserve-date">
+        ${formatDate(item.appointmentDate)}
+        ${item.appointmentTime || ""}
+      </div>
+
+      <div class="reserve-family">
+        ${item.family}
+      </div>
+
+      <div class="reserve-hospital">
+        ${item.hospital}
+      </div>
+    `;
+
+    list.appendChild(div);
+  });
+}
+
+function renderFamilies(){
+  const label = document.getElementById("currentFamilyLabel");
+  const tabs = document.getElementById("familyTabs");
+  const select = document.getElementById("family");
+
+  if(!families.includes(currentFamily)){
+    currentFamily = families[0] || "自分";
+  }
+
+  label.textContent = currentFamily;
+  tabs.innerHTML = "";
+  select.innerHTML = "";
+
+  families.forEach(name => {
+    const btn = document.createElement("button");
+    btn.textContent = name;
+    btn.className = "family-btn";
+
+    if(name === currentFamily){
+      btn.classList.add("active");
+    }
+
+    btn.onclick = () => {
+      currentFamily = name;
+      renderFamilies();
+      renderCards();
+    };
+
+    tabs.appendChild(btn);
+
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+
+  select.value = currentFamily;
+}
+
+function addFamily(){
+  const name = prompt("追加する家族名を入力してください\n例：ママ、こども、祖母");
+
+  if(!name) return;
+
+  const cleanName = name.trim();
+
+  if(!cleanName) return;
+
+  if(families.includes(cleanName)){
+    alert("同じ名前があります");
+    return;
+  }
+
+  families.push(cleanName);
+  currentFamily = cleanName;
+
+  saveAll();
+  renderFamilies();
+  renderCards();
+}
+
+function renderCards(){
+  const list = document.getElementById("cardList");
+  const keyword = document.getElementById("searchInput").value.trim();
+
+  const filtered = data
+    .filter(item => item.family === currentFamily)
+    .filter(item => item.hospital.includes(keyword))
+    .sort((a,b) => (b.useCount || 0) - (a.useCount || 0));
+
+  list.innerHTML = "";
+  renderAppointments();
+
+  if(filtered.length === 0){
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">🩺</div>
+        <div class="empty-title">登録がありません</div>
+        <div class="empty-sub">＋病院から追加できます</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const appointmentText = item.appointmentDate
+      ? `${formatDate(item.appointmentDate)} ${item.appointmentTime || ""}`
+      : "未登録　タップして入力";
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="department">
+            ${item.department || "診療科未設定"}
+          </div>
+
+          <div class="hospital">
+            ${item.hospital}
+          </div>
+        </div>
+
+        <button
+          class="edit-btn"
+          onclick="editHospital(${item.id})"
+        >
+          編集
+        </button>
+      </div>
+
+      <div class="number-box">
+        <div class="label">診察券番号</div>
+
+        <div class="number-row">
+          <div class="number">
+            ${item.number || "-"}
+          </div>
+
+          <button
+            class="copy-btn"
+            onclick="copyNumber(${item.id})"
+          >
+            📋 コピー
+          </button>
+        </div>
+      </div>
+
+      <button
+        class="appointment-box"
+        onclick="setAppointment(${item.id})"
+      >
+        <div class="label">次回予約</div>
+        <div class="${item.appointmentDate ? "appointment-main" : "appointment-placeholder"}">
+          ${appointmentText}
+        </div>
+      </button>
+
+      ${
+        item.memo
+        ? `
+          <div class="memo">
+            <div class="label">メモ</div>
+            <div class="memo-text">
+              ${item.memo}
+            </div>
+          </div>
+        `
+        : ""
+      }
+
+      <div class="actions">
+        <button
+          class="call-btn"
+          onclick="callHospital(${item.id})"
+        >
+          ☎ 電話する
+        </button>
+
+        <button
+          class="reserve-btn"
+          onclick="openReserve(${item.id})"
+        >
+          🌐 予約サイト
+        </button>
+      </div>
+
+      <div class="delete-row">
+        <button
+          class="delete-btn"
+          onclick="deleteHospital(${item.id})"
+        >
+          削除
+        </button>
+      </div>
+    `;
+
+    list.appendChild(card);
+  });
+}
+
+function setAppointment(id){
+  const item = data.find(d => d.id === id);
+  if(!item) return;
+
+  const currentDate = item.appointmentDate || "";
+  const currentTime = item.appointmentTime || "";
+
+  const date = prompt(
+    "予約日を入力してください\n例：2026-05-10\n空欄で予約日を削除",
+    currentDate
+  );
+
+  if(date === null) return;
+
+  const cleanDate = date.trim();
+
+  let time = "";
+
+  if(cleanDate){
+    time = prompt(
+      "予約時間を入力してください\n例：17:00\n空欄でもOK",
+      currentTime
+    );
+
+    if(time === null) return;
+    time = time.trim();
+  }
+
+  data = data.map(d => {
+    if(d.id === id){
+      return {
+        ...d,
+        appointmentDate: cleanDate,
+        appointmentTime: cleanDate ? time : ""
+      };
+    }
+    return d;
+  });
+
+  saveAll();
+  renderCards();
+}
+
+function countUse(id){
+  data = data.map(item => {
+    if(item.id === id){
+      return {
+        ...item,
+        useCount:(item.useCount || 0) + 1
+      };
+    }
+    return item;
+  });
+
+  saveAll();
+}
+
+function callHospital(id){
+  const item = data.find(d => d.id === id);
+
+  if(!item || !item.phone){
+    alert("電話番号がありません");
+    return;
+  }
+
+  countUse(id);
+  renderCards();
+  location.href = "tel:" + item.phone;
+}
+
+function openReserve(id){
+  const item = data.find(d => d.id === id);
+
+  if(!item || !item.url){
+    alert("予約サイトURLがありません");
+    return;
+  }
+
+  countUse(id);
+  renderCards();
+  window.open(item.url,"_blank");
+}
+
+function copyNumber(id){
+  const item = data.find(d => d.id === id);
+
+  if(!item || !item.number){
+    alert("番号がありません");
+    return;
+  }
+
+  navigator.clipboard.writeText(item.number);
+
+  countUse(id);
+  renderCards();
+
+  alert("診察券番号をコピーしました");
+}
+
+function openForm(){
+  editingId = null;
+
+  document.getElementById("modalTitle").textContent = "病院を追加";
+
+  clearForm();
+  renderFamilies();
+
+  document.getElementById("family").value = currentFamily;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeForm(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function clearForm(){
+  document.getElementById("hospital").value = "";
+  document.getElementById("department").value = "";
+  document.getElementById("number").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("url").value = "";
+  document.getElementById("memo").value = "";
+}
+
+function saveHospital(){
+  const familyValue = document.getElementById("family").value;
+  const hospitalValue = document.getElementById("hospital").value.trim();
+
+  if(!hospitalValue){
+    alert("病院名を入力してください");
+    return;
+  }
+
+  const oldItem = editingId
+    ? data.find(d => d.id === editingId)
+    : null;
+
+  const item = {
+    id: editingId || Date.now(),
+    family: familyValue,
+    hospital: hospitalValue,
+    department: document.getElementById("department").value.trim(),
+    number: document.getElementById("number").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    url: document.getElementById("url").value.trim(),
+    memo: document.getElementById("memo").value.trim(),
+    appointmentDate: oldItem?.appointmentDate || "",
+    appointmentTime: oldItem?.appointmentTime || "",
+    useCount: oldItem?.useCount || 0
+  };
+
+  if(editingId){
+    data = data.map(d =>
+      d.id === editingId ? item : d
+    );
+  }else{
+    data.unshift(item);
+  }
+
+  currentFamily = familyValue;
+
+  saveAll();
+  closeForm();
+  renderFamilies();
+  renderCards();
+}
+
+function editHospital(id){
+  const item = data.find(d => d.id === id);
+
+  if(!item) return;
+
+  editingId = id;
+
+  renderFamilies();
+
+  document.getElementById("modalTitle").textContent = "病院を編集";
+
+  document.getElementById("family").value = item.family;
+  document.getElementById("hospital").value = item.hospital;
+  document.getElementById("department").value = item.department || "";
+  document.getElementById("number").value = item.number || "";
+  document.getElementById("phone").value = item.phone || "";
+  document.getElementById("url").value = item.url || "";
+  document.getElementById("memo").value = item.memo || "";
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function deleteHospital(id){
+  const ok = confirm("この病院を削除しますか？");
+
+  if(!ok) return;
+
+  data = data.filter(d => d.id !== id);
+
+  saveAll();
+  renderCards();
+}
+
+renderFamilies();
+renderCards();
+</script>
+
+</body>
+</html>
